@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yixiang Xu (Frank), an automation student at SUSTech. Research and projects in robot perception, human motion reconstruction, and visual control.">
+  <meta name="theme-color" content="#f6f5ee">
+  <title>Yixiang Xu | Robotics &amp; Perception</title>
+  <link rel="icon" href="assets/avatar.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="#top">
+        <img src="assets/avatar.webp" alt="" width="34" height="34">
+        <span>Yixiang Xu</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-link" href="https://github.com/Heimao-c">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="hero-identity"><span lang="zh-CN">徐一翔</span><span>Frank</span></p>
+        <h1 id="intro-title">Yixiang Xu</h1>
+        <p class="hero-focus">Robotics <i>&amp; perception.</i></p>
+        <p class="hero-bio">I’m an automation undergraduate at SUSTech working on robot perception and control. My recent work spans RGB-D human motion reconstruction, humanoid motion retargeting, and visual navigation for UAVs.</p>
+        <div class="hero-links">
+          <a class="button" href="#work">Explore projects</a>
+          <a class="text-link" href="#research">Read my research</a>
+        </div>
+      </div>
+
+      <figure class="hero-demo">
+        <div class="demo-topline">
+          <span>Hardware demo</span>
+          <span>Kinova Gen3 Lite</span>
+        </div>
+        <video controls playsinline preload="none" poster="assets/gen3-poster.webp" aria-label="Gen3 Lite robotic arm follows hand motion and responds to a gripper gesture">
+          <source src="assets/gen3-demo.mp4" type="video/mp4">
+          <p><a href="assets/gen3-demo.mp4">Download the Gen3 Lite demo</a></p>
+        </video>
+        <figcaption>
+          <div>
+            <strong>Vision-based hand following</strong>
+            <span>RGB-D perception and closed-loop velocity control</span>
+          </div>
+          <a href="https://github.com/Heimao-c/gen3_lite_hand_follow">Code</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="publication-list">
+        <article class="publication">
+          <div class="publication-meta">
+            <span class="eyebrow">2026 · Accepted for oral presentation</span>
+            <span class="annotation">Co-first author</span>
+          </div>
+          <div>
+            <h3>Lightweight Dual-Stream Visual Place Recognition for UAVs Using RGB and Corner Priors</h3>
+            <p>I built the UAV data collection platform and designed a dual-stream model that fuses RGB and corner features. The model reached <strong>97.62% Recall@1</strong> at <strong>1.10 GFLOPs</strong> on our indoor dataset.</p>
+          </div>
+        </article>
+        <article class="publication">
+          <div class="publication-meta">
+            <span class="eyebrow">2026 · IEEE ETAE</span>
+            <span class="annotation">Best Paper Award</span>
+          </div>
+          <div>
+            <h3>Monocular 3D Visual Homing for UAV Based on Photometric Potential Field</h3>
+            <p>As second author, I captured and validated a dense image dataset and helped evaluate direct visual servoing for UAV homing without explicit depth estimation.</p>
+            <a class="text-link" href="https://doi.org/10.1109/etae69474.2026.11496099">Read the paper</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected projects</h2>
+
+      <article class="feature" id="motion-retargeting">
+        <div class="feature-copy">
+          <p class="eyebrow">Algorithm engineering internship · Jul 2026–present</p>
+          <h3>Human motion reconstruction &amp; retargeting</h3>
+          <p>I set up and calibrated two RealSense D435 cameras, fused SMPL-H joint rotations across both views, and extended HoloSoma’s Unitree G1 retargeting pipeline for human–object motion.</p>
+          <p class="tags">CARI4D <span>·</span> SMPL-H <span>·</span> HoloSoma <span>·</span> Unitree G1</p>
+        </div>
+        <div class="feature-result">
+          <strong>2,472</strong>
+          <span>frames processed from RGB-D capture to robot motion</span>
+        </div>
+        <div class="motion-demos" id="local-motion-demos" hidden>
+          <template id="local-motion-template">
+            <figure>
+              <video controls playsinline preload="none" poster="assets/local-preview/g1-retargeting.webp" src="assets/local-preview/g1-retargeting.mp4" aria-label="Simulated G1 retargeting of a lifting task"></video>
+              <figcaption>G1 retargeting of a lifting task</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline preload="none" poster="assets/local-preview/multi-view-fusion.webp" src="assets/local-preview/multi-view-fusion.mp4" aria-label="Fused human body mesh in a sit-to-stand sequence"></video>
+              <figcaption>Multi-view fusion of a sit-to-stand sequence</figcaption>
+            </figure>
+          </template>
+        </div>
+      </article>
+
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-body">
+            <p class="eyebrow">Humanoid perception · WAIC 2026</p>
+            <h3>Box handling with Unitree G1</h3>
+            <p>I built the box detector, 6D pose estimator, and drop monitor for an autonomous pick, carry, and place demo shown live at WAIC 2026.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-body">
+            <p class="eyebrow">Manipulation · ROS</p>
+            <h3>Gen3 Lite hand following</h3>
+            <p>I implemented forward kinematics and Jacobian computation and integrated depth-based hand tracking, velocity control, and gesture-triggered gripper commands.</p>
+            <a class="text-link" href="https://github.com/Heimao-c/gen3_lite_hand_follow">View on GitHub</a>
+          </div>
+        </article>
+        <article class="project">
+          <figure class="project-image chart">
+            <img src="assets/uav-imu.webp" alt="IMU traces from the 144 gram suspended payload experiment" width="840" height="560" loading="lazy">
+          </figure>
+          <div class="project-body">
+            <p class="eyebrow">Dynamics &amp; flight experiments</p>
+            <h3>UAV suspended-load modeling</h3>
+            <p>Derived an eight-degree-of-freedom quadrotor-and-payload model and compared its dynamics with motion-capture and IMU measurements.</p>
+            <a class="text-link" href="https://github.com/Heimao-c/Drone-Suspended-System-Modeling">View on GitHub</a>
+          </div>
+        </article>
+        <article class="project">
+          <figure class="project-image software">
+            <img src="assets/agent-tray.webp" alt="Agent Tray desktop menu with a list of coding-agent sessions" width="355" height="540" loading="lazy">
+          </figure>
+          <div class="project-body">
+            <p class="eyebrow">Open source · Developer tools</p>
+            <h3>Agent Tray</h3>
+            <p>A cross-platform tray app for finding and switching between Codex CLI and Claude Code sessions, including SSH sessions.</p>
+            <a class="text-link" href="https://github.com/Heimao-c/agent-tray">View on GitHub</a>
+          </div>
+        </article>
+      </div>
+      <div class="other-work">
+        <h3>More on GitHub</h3>
+        <div class="other-links">
+          <a href="https://github.com/Heimao-c/STM32-MiniFly-Altitude-Telemetry">STM32 MiniFly Altitude Telemetry</a>
+          <a href="https://github.com/Heimao-c/SUSTech-Grade-Fetcher">SUSTech Grade Fetcher</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-grid" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Education</h2>
+        <dl class="education">
+          <div>
+            <dt>Southern University of Science and Technology</dt>
+            <dd>B.Eng. in Automation · 2023–2027 (expected)</dd>
+          </div>
+          <div>
+            <dt>University of Chinese Academy of Sciences</dt>
+            <dd>Incoming master’s student in Computer Application Technology</dd>
+            <dd>Shenyang Institute of Automation · Starting 2027</dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <h2 class="about-secondary">Honors</h2>
+        <ul class="honors">
+          <li><time datetime="2025">2025</time><span>SUSTech Outstanding Student Scholarship, Third Prize</span></li>
+          <li><time datetime="2025">2025</time><span>Second Place, FLL Asia Open Championship (team coach)</span></li>
+          <li><time datetime="2024">2024</time><span>SUSTech Sports Star Scholarship</span></li>
+          <li><time datetime="2024">2024</time><span>Gold Award, Da Vinci Challenge Camp</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Yixiang Xu <span lang="zh-CN">徐一翔</span></span>
+    <a href="https://github.com/Heimao-c">GitHub</a>
+  </footer>
+</body>
+</html>
