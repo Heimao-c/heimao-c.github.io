@@ -171,21 +171,6 @@ figcaption { margin-top: .45rem; font-size: .875rem; line-height: 1.5; color: va
 .project-credit { margin-top: .9rem; color: var(--muted); font-size: .925rem; }
 .publication > .project-credit { grid-column: 1 / -1; margin-top: .35rem; }
 
-.life-page { max-width: 48rem; padding-bottom: 3rem; }
-.life-intro { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem; }
-.life-entry {
-  display: grid;
-  grid-template-columns: minmax(8rem, 1fr) 3fr;
-  gap: .55rem 2rem;
-  align-items: baseline;
-  padding-block: 1.65rem;
-  border-top: 1px solid var(--line);
-}
-.life-entry h2 { margin: 0; font-size: 1.15rem; font-weight: 650; }
-.life-entry-copy { color: var(--muted); }
-.life-entry-copy h3 { font-size: 1.05rem; color: var(--ink); }
-.life-entry-copy p + p { margin-top: .65rem; }
-
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner {
   display: flex;
@@ -225,6 +210,6 @@ html[lang="zh-CN"] .hero-bio { line-height: 1.85; }
   .hero-copy h1 { grid-row: 2; }
   .hero-focus { grid-row: 3; }
   .hero-portrait { justify-self: start; grid-row: auto; width: min(100%, 15rem); margin-top: 1rem; }
-  .about-grid, .publication, .project-media, .life-entry { grid-template-columns: 1fr; }
+  .about-grid, .publication, .project-media { grid-template-columns: 1fr; }
   .oral-photo { grid-column: 1; grid-row: auto; max-width: 20rem; margin-top: .5rem; }
 }
