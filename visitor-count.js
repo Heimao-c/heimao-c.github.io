@@ -1,5 +1,5 @@
 (() => {
-  const output = document.querySelector("[data-visitor-count]");
+  const output = document.querySelector("[data-page-views]");
   if (!output || location.origin !== "https://heimao-c.github.io") return;
 
   const endpoint = "https://events.vercount.one/api/v2/log";
@@ -8,45 +8,49 @@
   const cookieScope = "; Path=/; SameSite=Lax; Secure";
   const unavailable = output.textContent;
   const loading = document.documentElement.lang === "zh-CN" ? "加载中…" : "Loading…";
-  output.textContent = loading;
 
-  async function updateVisitors() {
-    const knownVisitor = document.cookie.split("; ").includes(cookieName + "=1");
-    let canCount = knownVisitor;
-    if (!knownVisitor && navigator.cookieEnabled) {
+  function identifyNewVisitor() {
+    try {
+      if (!navigator.cookieEnabled || document.cookie.split("; ").includes(cookieName + "=1")) return false;
       document.cookie = cookieName + "=pending; Max-Age=60" + cookieScope;
-      canCount = document.cookie.split("; ").includes(cookieName + "=pending");
+      return document.cookie.split("; ").includes(cookieName + "=pending");
+    } catch {
+      return false;
     }
-    const url = canCount ? endpoint : endpoint + "?url=" + encodeURIComponent(site);
-    const options = {
+  }
+
+  async function recordPageView() {
+    const isNewVisitor = identifyNewVisitor();
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: site, isNewUv: isNewVisitor }),
       credentials: "omit",
       referrerPolicy: "no-referrer",
       cache: "no-store",
       signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(20000) : undefined
-    };
-    if (canCount) {
-      options.method = "POST";
-      options.headers = { "Content-Type": "application/json" };
-      options.body = JSON.stringify({ url: site, isNewUv: !knownVisitor });
-    }
-
-    const response = await fetch(url, options);
-    if (!response.ok) return;
+    });
+    if (!response.ok) throw new Error("Could not record page view");
     const { status, data } = await response.json();
-    if (status !== "success" || !data || !Number.isSafeInteger(data.site_uv) || data.site_uv < 0) return;
-
-    if (canCount && !knownVisitor) {
+    if (status !== "success" || !data || !Number.isSafeInteger(data.site_pv) || data.site_pv < 0) {
+      throw new Error("Invalid page view total");
+    }
+    output.textContent = data.site_pv.toLocaleString(document.documentElement.lang);
+    if (isNewVisitor) {
       document.cookie = cookieName + "=1; Max-Age=31536000" + cookieScope;
     }
-    output.textContent = data.site_uv.toLocaleString(document.documentElement.lang);
   }
 
-  // Opening both languages in parallel should count a first visit only once.
-  const update = navigator.locks
-    ? navigator.locks.request("homepage-visitor-count", updateVisitors)
-    : updateVisitors();
-  function restoreFallback() {
-    if (output.textContent === loading) output.textContent = unavailable;
+  function updateCounter() {
+    output.textContent = loading;
+    const update = navigator.locks
+      ? navigator.locks.request("homepage-visitor-count", recordPageView)
+      : recordPageView();
+    update.catch(() => { if (output.textContent === loading) output.textContent = unavailable; });
   }
-  update.then(restoreFallback, restoreFallback);
+
+  updateCounter();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) updateCounter();
+  });
 })();
