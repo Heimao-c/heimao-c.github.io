@@ -6,6 +6,9 @@
   const site = location.origin + "/";
   const cookieName = "vercount_uv_heimao-c_github_io";
   const cookieScope = "; Path=/; SameSite=Lax; Secure";
+  const unavailable = output.textContent;
+  const loading = document.documentElement.lang === "zh-CN" ? "加载中…" : "Loading…";
+  output.textContent = loading;
 
   async function updateVisitors() {
     const knownVisitor = document.cookie.split("; ").includes(cookieName + "=1");
@@ -19,7 +22,7 @@
       credentials: "omit",
       referrerPolicy: "no-referrer",
       cache: "no-store",
-      signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(8000) : undefined
+      signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(20000) : undefined
     };
     if (canCount) {
       options.method = "POST";
@@ -42,5 +45,8 @@
   const update = navigator.locks
     ? navigator.locks.request("homepage-visitor-count", updateVisitors)
     : updateVisitors();
-  update.catch(() => { /* The footer supplies a localized fallback. */ });
+  function restoreFallback() {
+    if (output.textContent === loading) output.textContent = unavailable;
+  }
+  update.then(restoreFallback, restoreFallback);
 })();
